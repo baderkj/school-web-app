@@ -60,9 +60,7 @@ export default function Question({
                   ? 'ring-2 ring-primary transform scale-[1.02]'
                   : 'hover:transform hover:scale-[1.01]'
               }`}
-              style={{
-                ringColor: isSelected ? "var(--primary)" : 'transparent',
-              }}
+              style={{}}
               onClick={() => onAnswerSelect(question.id, option.id)}
               whileHover={{ scale: 1.01 }}
               whileTap={{ scale: 0.98 }}

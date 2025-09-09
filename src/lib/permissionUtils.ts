@@ -157,7 +157,7 @@ export const getPermissionCategory = (permission: Permission): string => {
   const categories = getPermissionsByCategory();
   
   for (const [category, perms] of Object.entries(categories)) {
-    if (perms.includes(permission)) {
+    if ((perms as Permission[]).includes(permission)) {
       return category;
     }
   }
@@ -209,7 +209,8 @@ export const getFeaturePermissions = (feature: string): Permission[] => {
  */
 export const getRoleDefaultPermissions = (roleName: string): Permission[] => {
   const roleKey = roleName.toUpperCase() as keyof typeof ROLE_PERMISSIONS;
-  return ROLE_PERMISSIONS[roleKey] || [];
+  const perms = ROLE_PERMISSIONS[roleKey];
+  return perms ? [...perms] as Permission[] : [];
 };
 
 /**

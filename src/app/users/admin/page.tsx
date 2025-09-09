@@ -89,7 +89,8 @@ export default function AdminPage() {
         }
 
         // Use the existing apiClient which handles auth automatically
-        const response = await apiClient("/dashboard/stats");
+        type DashboardStats = Record<string, any>;
+        const response = await apiClient<DashboardStats>("/dashboard/stats");
 
         console.log("Dashboard API Response:", response);
 

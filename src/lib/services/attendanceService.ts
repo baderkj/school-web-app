@@ -21,7 +21,7 @@ export const attendanceService = {
     }>
   ): Promise<{ id?: number; created_at?: string; updated_at?: string }> {
     try {
-      const response = await apiClient(
+      const response = await apiClient<{ id?: number; created_at?: string; updated_at?: string }>(
         API_ENDPOINTS.ATTENDANCE.CREATE_ATTENDANCE,
         {
           method: "POST",
@@ -31,7 +31,7 @@ export const attendanceService = {
           }),
         }
       );
-      return response.data;
+      return response.data as { id?: number; created_at?: string; updated_at?: string };
     } catch (error) {
       console.error("Failed to create attendance:", error);
       throw error;
@@ -50,13 +50,20 @@ export const attendanceService = {
     }>
   > {
     try {
-      const response = await apiClient(
+      const response = await apiClient<Array<{
+        id: number;
+        student_id: number;
+        date: string;
+        status: "present" | "absent" | "late" | "excused";
+        created_at?: string;
+        updated_at?: string;
+      }>>(
         API_ENDPOINTS.ATTENDANCE.GET_BY_STUDENT(studentId),
         {
           method: "GET",
         }
       );
-      return response.data || [];
+      return (response.data as any) || [];
     } catch (error) {
       console.error("Failed to fetch attendance by student ID:", error);
       return [];
@@ -66,13 +73,13 @@ export const attendanceService = {
   // Get attendance by class
   async getAttendanceByClass(classId: number): Promise<ClassAttendance | null> {
     try {
-      const response = await apiClient(
+      const response = await apiClient<ClassAttendance | null>(
         API_ENDPOINTS.ATTENDANCE.GET_BY_CLASS(classId),
         {
           method: "GET",
         }
       );
-      return response.data || null;
+      return (response.data as any) || null;
     } catch (error) {
       console.error("Failed to fetch attendance by class:", error);
       return null;
@@ -98,10 +105,10 @@ export const attendanceService = {
 
       // Return the result in the expected format
       return {
-        class_id: attendanceData.class_id,
-        class_name: attendanceData.class_name,
-        date: attendanceData.date,
-        students: attendanceData.students,
+        class_id: attendanceData.class_id!,
+        class_name: attendanceData.class_name!,
+        date: attendanceData.date!,
+        students: attendanceData.students!,
         id: result.id || Math.floor(Math.random() * 1000),
         created_at: result.created_at || new Date().toISOString(),
         updated_at: result.updated_at || new Date().toISOString(),
@@ -151,13 +158,13 @@ export const attendanceService = {
   // Get class attendance history
   async getClassAttendanceHistory(classId: number): Promise<ClassAttendance[]> {
     try {
-      const response = await apiClient(
+      const response = await apiClient<ClassAttendance[]>(
         API_ENDPOINTS.ATTENDANCE.GET_CLASS_ATTENDANCE_HISTORY(classId),
         {
           method: "GET",
         }
       );
-      return response.data || [];
+      return (response.data as any) || [];
     } catch (error) {
       console.error("Failed to fetch class attendance history:", error);
       return [];
@@ -173,7 +180,7 @@ export const attendanceService = {
     }>
   ): Promise<{ id?: number; created_at?: string; updated_at?: string }> {
     try {
-      const response = await apiClient(
+      const response = await apiClient<{ id?: number; created_at?: string; updated_at?: string }>(
         API_ENDPOINTS.ATTENDANCE.CREATE_USER_ATTENDANCE,
         {
           method: "POST",
@@ -183,7 +190,7 @@ export const attendanceService = {
           }),
         }
       );
-      return response.data;
+      return response.data as { id?: number; created_at?: string; updated_at?: string };
     } catch (error) {
       console.error("Failed to create user attendance:", error);
       throw error;
@@ -199,7 +206,7 @@ export const attendanceService = {
     }>
   ): Promise<{ id?: number; created_at?: string; updated_at?: string }> {
     try {
-      const response = await apiClient(
+      const response = await apiClient<{ id?: number; created_at?: string; updated_at?: string }>(
         API_ENDPOINTS.ATTENDANCE.CREATE_TEACHER_ATTENDANCE,
         {
           method: "POST",
@@ -209,7 +216,7 @@ export const attendanceService = {
           }),
         }
       );
-      return response.data;
+      return response.data as { id?: number; created_at?: string; updated_at?: string };
     } catch (error) {
       console.error("Failed to create teacher attendance:", error);
       throw error;

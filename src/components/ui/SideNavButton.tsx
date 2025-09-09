@@ -87,6 +87,7 @@ export function SideNavButton({
 
   return (
     <motion.button
+      drag={false}
       whileHover={{ scale: 1.02, x: 4 }}
       whileTap={{ scale: 0.98 }}
       transition={{ type: "spring", stiffness: 400, damping: 25 }}
