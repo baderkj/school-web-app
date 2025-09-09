@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Role } from "@/types";
 import { roleService } from "@/lib/services/roleService";
-import { cn } from "@/lib/utils";
 
 interface RoleModalProps {
   isOpen: boolean;

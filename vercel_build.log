@@ -1,0 +1,90 @@
+
+> school@0.1.0 build
+> next build
+
+   ▲ Next.js 15.3.3
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 10.0s
+   Linting and checking validity of types ...
+
+Failed to compile.
+
+./src/app/quiz/[quizId]/page.tsx
+117:6  Warning: React Hook useCallback has an unnecessary dependency: 'router'. Either exclude it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/app/users/admin/page.tsx
+26:10  Error: 'USER_PERMISSIONS' is defined but never used.  @typescript-eslint/no-unused-vars
+27:8  Error: 'PermissionGuard' is defined but never used.  @typescript-eslint/no-unused-vars
+63:56  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+92:46  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+317:30  Error: 'index' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/AcademicYearModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/ClassModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/RoleModal.tsx
+6:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/StudentModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/StudentsInfo.tsx
+130:6  Warning: React Hook useEffect has a missing dependency: 'fetchStudents'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+136:6  Warning: React Hook useEffect has a missing dependency: 'fetchStudents'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+162:27  Warning: React Hook useCallback received a function whose dependencies are unknown. Pass an inline function instead.  react-hooks/exhaustive-deps
+
+./src/components/admin/SubjectModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/TeacherModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/admin/TuitionPaymentManager.tsx
+285:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/admin/UserModal.tsx
+5:10  Error: 'cn' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/common/withPermission.tsx
+113:8  Warning: React Hook useEffect has unnecessary dependencies: 'UnauthorizedComponent', 'allPermissions', 'anyPermissions', 'permission', and 'redirectTo'. Either exclude them or remove the dependency array. Outer scope values like 'permission' aren't valid dependencies because mutating them doesn't re-render the component.  react-hooks/exhaustive-deps
+182:18  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+
+./src/components/layout/SideNav.tsx
+9:18  Error: 'AnimatePresence' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/student/AttendanceView.tsx
+18:6  Warning: React Hook useEffect has a missing dependency: 'fetchAttendance'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+266:37  Error: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`.  react/no-unescaped-entities
+
+./src/components/student/Marks.tsx
+87:6  Warning: React Hook useEffect has a missing dependency: 'semester'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/teacher/Students.tsx
+83:6  Warning: React Hook useEffect has a missing dependency: 'fetchStudents'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/ui/ThemeToggle.tsx
+7:11  Error: 'theme' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/can.tsx
+6:10  Error: 'USER_PERMISSIONS' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/navigationUtils.ts
+487:1  Warning: Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+./src/lib/permissionUtils.ts
+255:1  Warning: Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+./src/lib/services/attendanceService.ts
+66:32  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+82:32  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+167:32  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+./src/lib/services/studentService.ts
+175:14  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+186:18  Error: Unexpected any. Specify a different type.  @typescript-eslint/no-explicit-any
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules

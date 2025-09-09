@@ -63,7 +63,14 @@ export const attendanceService = {
           method: "GET",
         }
       );
-      return (response.data as any) || [];
+      return (response.data as Array<{
+        id: number;
+        student_id: number;
+        date: string;
+        status: "present" | "absent" | "late" | "excused";
+        created_at?: string;
+        updated_at?: string;
+      }>) || [];
     } catch (error) {
       console.error("Failed to fetch attendance by student ID:", error);
       return [];
@@ -79,7 +86,7 @@ export const attendanceService = {
           method: "GET",
         }
       );
-      return (response.data as any) || null;
+      return (response.data as ClassAttendance | null) || null;
     } catch (error) {
       console.error("Failed to fetch attendance by class:", error);
       return null;
@@ -164,7 +171,7 @@ export const attendanceService = {
           method: "GET",
         }
       );
-      return (response.data as any) || [];
+      return (response.data as ClassAttendance[]) || [];
     } catch (error) {
       console.error("Failed to fetch class attendance history:", error);
       return [];

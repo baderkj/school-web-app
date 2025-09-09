@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { AcademicYear, AcademicYearCreatePayload } from "@/types";
-import { cn } from "@/lib/utils";
 
 interface AcademicYearModalProps {
   isOpen: boolean;

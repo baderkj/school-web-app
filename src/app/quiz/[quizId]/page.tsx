@@ -114,7 +114,7 @@ export default function QuizPage() {
     } finally {
       setLoading(false);
     }
-  }, [quizSession, quizData, answers, quizId, router]);
+  }, [quizSession, quizData, answers, quizId]);
 
   const handleAnswerSelect = (questionId: number, optionId: string) => {
     setAnswers((prevAnswers) => ({

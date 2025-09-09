@@ -23,8 +23,8 @@ import {
   ClockIcon,
 } from "@heroicons/react/24/outline";
 import { Can } from "@/lib/can";
-import { USER_PERMISSIONS } from "@/lib/constants";
-import PermissionGuard from "@/components/common/PermissionGuard";
+// import { USER_PERMISSIONS } from "@/lib/constants";
+// import PermissionGuard from "@/components/common/PermissionGuard";
 
 // Dashboard stats configuration (data will be loaded from API)
 const dashboardStatsConfig = [
@@ -60,7 +60,7 @@ const dashboardStatsConfig = [
 
 export default function AdminPage() {
   const [activeButton, setActiveButton] = useState<string>("Dashboard");
-  const [dashboardStats, setDashboardStats] = useState<any>(null);
+  const [dashboardStats, setDashboardStats] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
@@ -97,7 +97,7 @@ export default function AdminPage() {
         if (response.success && response.data) {
           console.log("API response.data:", response.data);
           // The apiClient wraps the server response, so we need response.data.data
-          const statsData = response.data.data || response.data;
+          const statsData = (response.data as any).data || response.data;
           console.log("Extracted stats data:", statsData);
           setDashboardStats(statsData);
         } else {
@@ -314,7 +314,7 @@ export default function AdminPage() {
                   desc: "Track and manage teacher attendance",
                   action: () => setActiveButton("teacher_attendance"),
                 },
-              ].map((action, index) => (
+              ].map((action) => (
                 <motion.button
                   key={action.title}
                   whileHover={{ scale: 1.02 }}
